@@ -4,15 +4,17 @@ A minimal educational MCP server for storing and querying personal notes.
 
 ## Features
 
+- In-memory notes storage (no persistence; data resets on restart)
 - Notes grouped by `notebook` (for example: `diary`, `exercise`)
 - Fields per note: `id`, `created_at`, `title`, `body`, `notebook`
-- SQLite persistent storage (`NOTES_DB_PATH`, default `./data/notes.db`)
+- Default notebook: `scrapbook` (when not provided on insert)
 - MCP tools:
   - `add_note`
   - `list_notes`
   - `list_recent_notes`
   - `search_notes`
   - `delete_note`
+  - `move_note`
 
 ## Requirements
 
@@ -34,21 +36,14 @@ Optional environment variables:
 
 - `NOTES_HOST` (default: `0.0.0.0`)
 - `NOTES_PORT` (default: `8000`)
-- `NOTES_DB_PATH` (default: `./data/notes.db`)
-
-Example:
-
-```bash
-NOTES_DB_PATH=/data/notes.db NOTES_PORT=8080 notes-mcp
-```
 
 ## Tool I/O (JSON)
 
 ### `add_note`
 Input fields:
-- `notebook: string`
 - `title: string`
 - `body: string`
+- `notebook?: string` (optional, defaults to `scrapbook`)
 - `created_at?: string` (optional, defaults to current UTC)
 
 Output:
@@ -87,6 +82,14 @@ Input fields:
 
 Output:
 - `{ "deleted": true/false, "note_id": id }`
+
+### `move_note`
+Input fields:
+- `note_id: int`
+- `to_notebook: string`
+
+Output:
+- updated note object
 
 ## Deploy notes
 
